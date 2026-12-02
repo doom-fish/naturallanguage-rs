@@ -4,6 +4,22 @@ Safe Rust bindings for Apple's [NaturalLanguage](https://developer.apple.com/doc
 
 > **Status:** experimental. The full public `NaturalLanguage.framework` header surface in `MacOSX26.5.sdk` is wrapped, with row-by-row results in [`COVERAGE.md`](COVERAGE.md). `NLDataAsset` is not present in the current macOS headers, so it is recorded there as skipped/absent. Requires macOS 13 or later; `NLContextualEmbedding` needs macOS 14, and availability-gated APIs return `NLError::Unsupported` on older releases.
 
+## Requirements
+
+Build an `x86_64` macOS binary with a deployment target of macOS 13.0 or later. Rust builds
+`x86_64` macOS binaries for macOS 10.12 by default. With that target, the binary loads the Swift runtime
+through `@rpath` and stops at launch with an error such as
+`Library not loaded: @rpath/libswiftCore.dylib`. Set `MACOSX_DEPLOYMENT_TARGET=13.0` in the
+environment, or set it for the project in `.cargo/config.toml`:
+
+```toml
+[env]
+MACOSX_DEPLOYMENT_TARGET = "13.0"
+```
+
+Cargo does not link the binary again when only this variable changes, so run `cargo clean`
+after you set it.
+
 ## Installation
 
 ```toml
