@@ -9,7 +9,7 @@ description = "Safe Rust bindings for Apple's NaturalLanguage framework — lang
 authors = ["Per Johansson <per@doom.fish>"]
 keywords = ["nlp", "macos", "language", "tokenizer", "apple"]
 categories = ["api-bindings", "os::macos-apis", "text-processing"]
-rust-version = "1.82"
+rust-version = "1.83"
 readme = "README.md"
 build = "build.rs"
 include = [
@@ -56,7 +56,7 @@ contextual_embedding = ["embedding"]
 async = []
 
 [dependencies]
-doom-fish-utils = { path = "../doom-fish-utils", version = ">=0.4.1, <0.5" }
+doom-fish-utils = { path = "../doom-fish-utils", version = "0.5.0" }
 
 [dev-dependencies]
 regex-lite = "0.1"
