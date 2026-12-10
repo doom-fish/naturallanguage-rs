@@ -24,7 +24,7 @@ after you set it.
 
 ```toml
 [dependencies]
-naturallanguage = "0.5"
+naturallanguage = "0.6"
 ```
 
 ## Quick start

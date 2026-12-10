@@ -30,7 +30,7 @@ private final class NLCompiledModelDirectory {
     }
 }
 
-private var nlCompiledModelDirectoryKey: UInt8 = 0
+private nonisolated(unsafe) var nlCompiledModelDirectoryKey: UInt8 = 0
 
 @_cdecl("nl_coreml_model_create_from_source_path")
 public func nl_coreml_model_create_from_source_path(

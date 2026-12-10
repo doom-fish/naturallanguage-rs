@@ -235,7 +235,7 @@ public func nl_named_entities_free(_ array: UnsafeMutableRawPointer?, _ count: I
 
 // MARK: - Word embeddings (v0.2)
 
-private var embeddingStore: [UnsafeMutableRawPointer: NLEmbedding] = [:]
+private nonisolated(unsafe) var embeddingStore: [UnsafeMutableRawPointer: NLEmbedding] = [:]
 private let embeddingStoreLock = NSLock()
 
 @_cdecl("nl_word_embedding_for_language")
